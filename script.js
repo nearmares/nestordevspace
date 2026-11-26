@@ -354,10 +354,13 @@ if (prefersReducedMotion.matches) {
 }
 
 const typewriterElement = document.querySelector('.typewriter');
-const text = 'Web Developer & Ingeniero Civil';
+// No .typewriter element exists in the pages; guard so this never throws.
+// Text kept in sync with the hero title (Full-Stack, not Web Developer & Civil Engineer).
+const text = isEnglish ? 'Full-Stack Developer | Python, Automation & Scraping' : 'Desarrollador Full-Stack | Python, Automatización y Scraping';
 let charIndex = 0;
 
 function typeWriter() {
+    if (!typewriterElement) return;
     if (charIndex < text.length) {
         typewriterElement.textContent += text.charAt(charIndex);
         charIndex++;

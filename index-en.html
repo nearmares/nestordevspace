@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Néstor | Web & Desktop Developer</title>
+    <meta name="description" content="Néstor Marcano — Full-Stack Developer specialized in Python, automation and scraping. React, JavaScript/TypeScript, Node.js and more. Remote, or on-site in Maturín and Porlamar, Venezuela.">
+    <meta property="og:title" content="Néstor Marcano | Full-Stack Developer — Python, Automation &amp; Scraping">
+    <meta property="og:description" content="Full-Stack Developer specialized in Python, automation and scraping. React, JavaScript/TypeScript, Node.js and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nestordevspace.netlify.app/">
+    <meta property="og:image" content="https://nestordevspace.netlify.app/assets/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Néstor Marcano | Full-Stack Developer — Python, Automation &amp; Scraping">
+    <meta name="twitter:description" content="Full-Stack Developer specialized in Python, automation and scraping.">
+    <title>Néstor Marcano | Full-Stack Developer — Python, Automation &amp; Scraping</title>
     <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -17,6 +26,7 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About Me</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -154,6 +164,53 @@
         </div>
     </section>
 
+
+    <section id="current-projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Current Projects</h2>
+            <p class="section-subtitle">In development right now.</p>
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <span class="project-status">In progress</span>
+                    <h3 class="project-title">O.condo — Condominium app</h3>
+                    <p class="project-description">
+                        Condominium app on Odoo 17 with six addons
+                        (condo_billing, condo_management, condo_services, condo_dashboard,
+                        condo_theme and l10n_ve_condo), PostgreSQL 15 and Docker Compose.
+                        Private repository, in development.
+                    </p>
+                    <div class="project-tech">
+                        <span>Odoo 17</span>
+                        <span>Python</span>
+                        <span>PostgreSQL 15</span>
+                        <span>Docker Compose</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <span class="project-status">In progress</span>
+                    <h3 class="project-title">VeWatch — Community safety map</h3>
+                    <p class="project-description">
+                        Community safety map for Margarita, Venezuela.
+                        Web-first, then mobile from a single codebase with Expo +
+                        React Native + TypeScript, MapLibre + OpenStreetMap and Supabase
+                        as the backend, already live from Supabase.
+                        Private repository, in development.
+                    </p>
+                    <div class="project-tech">
+                        <span>Expo</span>
+                        <span>React Native</span>
+                        <span>TypeScript</span>
+                        <span>MapLibre</span>
+                        <span>Supabase</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
     <section id="skills" class="skills">
         <div class="container">
             <h2 class="section-title">Technical Skills</h2>
@@ -163,19 +220,19 @@
                     <div class="skills-list">
                         <div class="skill-item">
                             <span class="skill-name">React</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                            <span class="skill-level">Strong</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">JavaScript / TypeScript</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                            <span class="skill-level">Strong</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">HTML5 / CSS3 / SASS</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                            <span class="skill-level">Strong</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">Bootstrap / Bulma</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
+                            <span class="skill-level">Intermediate</span>
                         </div>
                     </div>
                 </div>
@@ -184,19 +241,19 @@
                     <div class="skills-list">
                         <div class="skill-item">
                             <span class="skill-name">Node.js / Express</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
+                            <span class="skill-level">Intermediate</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">MongoDB</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
+                            <span class="skill-level">Intermediate</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">Python</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                            <span class="skill-level">Strong</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">SQLite / SQLModel</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="60"></div></div>
+                            <span class="skill-level">Intermediate</span>
                         </div>
                     </div>
                 </div>
@@ -205,21 +262,62 @@
                     <div class="skills-list">
                         <div class="skill-item">
                             <span class="skill-name">Git / GitHub</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                            <span class="skill-level">Strong</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">Web Scraping / Playwright</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="95"></div></div>
+                            <span class="skill-level">Strong</span>
                         </div>
                         <div class="skill-item">
-                            <span class="skill-name">NLP / Machine Learning</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="60"></div></div>
+                            <span class="skill-name">NLP / Machine Learning (one project)</span>
+                            <span class="skill-level">Project experience</span>
                         </div>
                         <div class="skill-item">
                             <span class="skill-name">AutoCAD / SAP2000</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div>
+                            <span class="skill-level">Intermediate</span>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div>
+                        <h3 class="timeline-role">Software Engineer — Freelance</h3>
+                        <p class="timeline-company">Caracas, Venezuela</p>
+                        <p class="timeline-desc">Software engineering and automation: opinion analysis engine with NLP and scraping, OSINT fleet tracking, and a project management system.</p>
+                    </div>
+                    <span class="timeline-date">2025–2026</span>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <h3 class="timeline-role">Contractor Acquisition &amp; Project Analyst</h3>
+                        <p class="timeline-company">CMIP LLC — Remote</p>
+                        <p class="timeline-desc">Technical analysis of civil engineering projects and U.S. government tenders.</p>
+                    </div>
+                    <span class="timeline-date">2024–2025</span>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <h3 class="timeline-role">Production Quality Control (QA/QC)</h3>
+                        <p class="timeline-company">BAUMAX — Santiago, Chile</p>
+                        <p class="timeline-desc">Quality standards verification in the production of modular concrete panels.</p>
+                    </div>
+                    <span class="timeline-date">2020–2022</span>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <h3 class="timeline-role">Project Manager</h3>
+                        <p class="timeline-company">Monte León — Santiago, Chile</p>
+                        <p class="timeline-desc">Coordination and supervision of telecommunications infrastructure projects.</p>
+                    </div>
+                    <span class="timeline-date">2016–2020</span>
                 </div>
             </div>
         </div>
@@ -274,7 +372,13 @@
                         </a>
                     </div>
                 </div>
-                <form class="contact-form" id="contact-form">
+
+                    <div class="cv-download">
+                        <h3>Download CV</h3>
+                        <p>The CV in PDF will be available here very soon, in English or Spanish.</p>
+                        <button class="btn btn-secondary" disabled>Download CV (coming soon)</button>
+                    </div>
+                                <form class="contact-form" id="contact-form">
                     <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off">
                     <div class="form-group">
                         <input type="text" name="name" placeholder="Name" required>

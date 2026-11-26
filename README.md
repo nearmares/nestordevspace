@@ -18,6 +18,20 @@ Personal portfolio website for **Néstor Arturo Marcano**, Full-Stack Developer 
 2. **Fleet Tracking Software (OSINT)** — JavaScript, Google Apps Script, Leaflet, Pipedream, Telegram API. Real-time monitoring of vessels and naval fleets in the Caribbean Sea.
 3. **Project Management and Control System** — Python, PySide6, SQLite, SQLModel, Qt Charts. Offline desktop application with Gantt charts, Kanban boards and an embedded SQLite database.
 
+## Current projects
+
+- **O.condo** (in development, private repo) — Condominium app on Odoo 17 with six addons, PostgreSQL 15 and Docker Compose.
+- **VeWatch** (in development, private repo) — Community safety map for Margarita, Venezuela. Web-first, then mobile from one Expo + React Native + TypeScript codebase, MapLibre + OpenStreetMap, Supabase backend, live from Supabase.
+
+## Experience
+
+Freelance Software Engineer (2025–2026) · CMIP LLC, Contractor Acquisition & Project Analyst, remote (2024–2025) · BAUMAX, Production Quality Control (2020–2022) · Monte León, Project Manager (2016–2020). See the Experience section on the site for details.
+
+## Notes
+
+- Skills on the site use proficiency labels (Strong / Intermediate / Project experience), not percentage bars.
+- The CV download button on the site is a placeholder (coming soon) until a CV file (EN/ES, DOCX/PDF) is chosen and added to `assets/CV/`.
+
 ## Run locally
 
 ```bash
