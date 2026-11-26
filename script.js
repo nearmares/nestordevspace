@@ -90,6 +90,18 @@ resizeCanvas();
 initParticles();
 animateParticles();
 
+// Pause the particle animation while the tab is hidden, resume on return.
+// (requestAnimationFrame is throttled in hidden tabs anyway; this stops the
+// work entirely instead of letting frames queue up.)
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        cancelAnimationFrame(animationId);
+        animationId = undefined;
+    } else if (!animationId && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animateParticles();
+    }
+});
+
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 
@@ -139,7 +151,7 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-document.querySelectorAll('.about-content, .project-card, .skills-container, .contact-content').forEach(el => {
+document.querySelectorAll('.about-content, .project-card, .skills-container, .contact-content, .timeline-item').forEach(el => {
     el.classList.add('fade-in');
     observer.observe(el);
 });
