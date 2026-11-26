@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Néstor | Web & Desktop Developer</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav class="navbar">
+        <a href="#inicio" class="nav-logo"><img src="assets/logo.jpg" alt="Néstor Marcano"></a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="index-en.html" class="lang-toggle">E N</a>
+        <button class="nav-toggle" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">Bienvenido a este espacio, soy</p>
+            <h1 class="hero-name">N é s t o r</h1>
+            <h2 class="hero-title">Web Developer<span class="divider">&</span>Ingeniero Civil</h2>
+            <p class="hero-description">
+                Desarrollador Full Stack especializado en React, JavaScript, Python y tecnologías web modernas. 
+                Apasionado por crear soluciones digitales innovadoras. <span class="typewriter-cursor">|</span>
+            </p>
+            <div class="hero-buttons">
+                <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+                <a href="#contacto" class="btn btn-secondary">Contactar</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Haz scroll para conocer mas</span>
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        Soy <strong>Desarrollador web/desktop e Ingeniero Civil</strong> con sólida experiencia (mas de un año)en desarrollo 
+                        de aplicaciones web y de escritorio, usando el stack MERN (MongoDB, Express, React, Node.js), python, automatización de procesos, Machine learning, entre otras disciplinas y tecnologías. 
+                        Mi formación en ingeniería me ha dotado de habilidades analíticas y de gestión de proyectos 
+                        que aplico en el desarrollo de software.
+                    </p>
+                    <p>
+                        Cuento con <strong>4 años de experiencia en dirección de proyectos</strong> relacionados 
+                        con telecomunicaciones, donde desarrollé capacidades de liderazgo, trabajo en equipo 
+                        y resolución de problemas complejos.
+                    </p>
+                    <p>
+                        Me caracterizo por ser <strong>analítico, creativo y empático</strong>. Hablo español 
+                        nativo e inglés avanzado, lo que me permite trabajar en equipos internacionales.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Proyectos Destacados</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">1+</span>
+                        <span class="stat-label">Años Desarrollo de Software</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">6+</span>
+                        <span class="stat-label">Años Experiencia Profesional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="projects">
+        <div class="container">
+            <h2 class="section-title">Proyectos Destacados</h2>
+            <div class="projects-grid">
+                
+                <article class="project-card">
+                    <div class="project-header">
+                        <img src="assets/Sistema-motor-analisis/logo-motor-analisis.png" alt="Motor de Análisis" class="project-image">
+                    </div>
+                    <h3 class="project-title">Motor de Análisis de Opinión Pública en línea</h3>
+                    <p class="project-description">
+                        Sistema de inteligencia artificial para análisis de opinión pública sobre múltiples temas. 
+                        Combina web scraping de 15+ fuentes en línea (incluyendo Instagram, TikTok y X) con modelos BETO (BERT en español) tuneados para 
+                        detección de sentimientos, emociones y clasificación temática.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>PyTorch</span>
+                        <span>BETO</span>
+                        <span>Playwright</span>
+                        <span>NLP</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <img src="assets/Sistema-fleet-tracking/logo.png" alt="Fleet Tracking" class="project-image">
+                    </div>
+                    <h3 class="project-title">Fleet Tracking Software: Software para tracking de buques y flotas</h3>
+                    <p class="project-description">
+                        Sistema OSINT para monitorear buques y la flotas navales en el Mar Caribe. 
+                        Integra web scraping de fuentes de datos abiertas, procesamiento de feeds RSS, API Rest con google App Scripts, automatización con PipeDream,
+                       mapas interactivos con Leaflet 
+                        y notificaciones automáticas vía Telegram.
+                    </p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>Apps Script</span>
+                        <span>Leaflet</span>
+                        <span>Pipedream</span>
+                        <span>Telegram API</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-header">
+                        <img src="assets/Sistema-control-gestion/logo-sistemacontroldegestion.png" alt="Sistema Control de Gestión" class="project-image">
+                    </div>
+                    <h3 class="project-title">Sistema para la Gestión y Control de Proyectos</h3>
+                    <p class="project-description">
+                        Sistema de gestión de tareas y control de proyectos y equipos offline para escritorio. 
+                        Interfaz gráfica Qt con diagramas Gantt, tableros Kanban, gestión de equipos 
+                        y exportación de reportes. Base de datos SQLite embebida.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>PySide6</span>
+                        <span>SQLite</span>
+                        <span>SQLModel</span>
+                        <span>Qt Charts</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="skills">
+        <div class="container">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <div class="skills-container">
+                <div class="skills-category">
+                    <h3 class="skills-category-title">Frontend</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <span class="skill-name">React</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">JavaScript / TypeScript</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">HTML5 / CSS3 / SASS</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Bootstrap / Bulma</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3 class="skills-category-title">Backend</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <span class="skill-name">Node.js / Express</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">MongoDB</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Python</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">SQLite / SQLModel</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="60"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3 class="skills-category-title">Herramientas & Otros</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <span class="skill-name">Git / GitHub</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Web Scraping / Playwright</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="95"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">NLP / Machine Learning</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="60"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">AutoCAD / SAP2000</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p class="contact-text">
+                        ¿Interesado o tienes alguna pregunta? 
+                        No dudes en contactarme. Estoy abierto a nuevas oportunidades 
+                        y proyectos desafiantes.
+                    </p>
+                    <div class="contact-details">
+                        <a href="mailto:Nestor.marcano6@gmail.com" class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>Nestor.marcano6@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nestormarcano/" target="_blank" class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <span>linkedin.com/in/nestormarcano</span>
+                        </a>
+                        <a href="https://www.instagram.com/___vrthur" target="_blank" class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>instagram.com/___vrthur</span>
+                        </a>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Monagas, Venezuela</span>
+                        </div>
+                                                <a href="https://github.com/nearmares" target="_blank" class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            <span>github.com/nearmares</span>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Mensaje" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 Néstor Marcano. Todos los derechos reservados.</p>
+                <div class="footer-links">
+                        <a href="https://www.linkedin.com/in/nestormarcano/" target="_blank" class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
