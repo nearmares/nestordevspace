@@ -3,6 +3,23 @@ const ctx = canvas.getContext('2d');
 let particles = [];
 let animationId;
 
+// Subtle hero reaction: particles drift gently toward the mouse.
+// Desktop only (fine pointer), never on touch, never with reduced motion.
+const mouse = { x: null, y: null };
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (finePointer && !reduceMotion) {
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    document.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+}
+
+// Particle colours follow the current theme (data-theme on <html>).
+function particlePalette() {
+    return document.documentElement.dataset.theme === 'light'
+        ? { a: '#A07D3C', b: '#1B2A4A', line: '160, 125, 60', maxOpacity: 0.35 }
+        : { a: '#D9A577', b: '#D9CDB8', line: '217, 165, 119', maxOpacity: 0.6 };
+}
+
 function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -19,11 +36,30 @@ class Particle {
         this.size = Math.random() * 2 + 0.5;
         this.speedX = (Math.random() - 0.5) * 0.3;
         this.speedY = (Math.random() - 0.5) * 0.3;
-        this.opacity = Math.random() * 0.5 + 0.1;
-        this.color = Math.random() > 0.7 ? '#D9A577' : '#D9CDB8';
+        const palette = particlePalette();
+        this.opacity = Math.random() * palette.maxOpacity + 0.08;
+        this.color = Math.random() > 0.7 ? palette.a : palette.b;
     }
     
     update() {
+        // Gentle pull toward the mouse when it is near — capped so the
+        // drift stays slow and the particles never chase the cursor.
+        if (mouse.x !== null && finePointer && !reduceMotion) {
+            const dx = mouse.x - this.x;
+            const dy = mouse.y - this.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 0 && d < 160) {
+                const pull = 0.012 * (1 - d / 160);
+                this.speedX += (dx / d) * pull;
+                this.speedY += (dy / d) * pull;
+            }
+        }
+        const speed = Math.hypot(this.speedX, this.speedY);
+        if (speed > 0.45) {
+            this.speedX *= 0.45 / speed;
+            this.speedY *= 0.45 / speed;
+        }
+
         this.x += this.speedX;
         this.y += this.speedY;
         
@@ -51,6 +87,7 @@ function initParticles() {
 
 function connectParticles() {
     const maxDistance = 120;
+    const line = particlePalette().line;
     for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
             const dx = particles[i].x - particles[j].x;
@@ -59,7 +96,7 @@ function connectParticles() {
             
             if (distance < maxDistance) {
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(217, 165, 119, ${0.1 * (1 - distance / maxDistance)})`;
+                ctx.strokeStyle = `rgba(${line}, ${0.1 * (1 - distance / maxDistance)})`;
                 ctx.lineWidth = 0.5;
                 ctx.moveTo(particles[i].x, particles[i].y);
                 ctx.lineTo(particles[j].x, particles[j].y);
@@ -67,6 +104,27 @@ function connectParticles() {
             }
         }
     }
+}
+
+// Faint threads from the mouse to nearby particles — the visible part of
+// the hero reaction. Very low alpha on purpose: it should feel like the
+// particles notice you, not like a laser show.
+function connectMouse() {
+    if (mouse.x === null || !finePointer || reduceMotion) return;
+    const line = particlePalette().line;
+    particles.forEach(p => {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(${line}, ${0.06 * (1 - d / 140)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+        }
+    });
 }
 
 function animateParticles() {
@@ -78,6 +136,7 @@ function animateParticles() {
     });
     
     connectParticles();
+    connectMouse();
     animationId = requestAnimationFrame(animateParticles);
 }
 
@@ -122,17 +181,49 @@ let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
+    const light = document.documentElement.dataset.theme === 'light';
     
     if (currentScroll > 50) {
-        navbar.style.background = 'rgba(8, 18, 38, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+        navbar.style.background = light ? 'rgba(248, 243, 232, 0.98)' : 'rgba(8, 18, 38, 0.98)';
+        navbar.style.boxShadow = light ? '0 2px 20px rgba(27, 42, 74, 0.12)' : '0 2px 20px rgba(0, 0, 0, 0.3)';
     } else {
-        navbar.style.background = 'rgba(8, 18, 38, 0.9)';
+        navbar.style.background = light ? 'rgba(248, 243, 232, 0.9)' : 'rgba(8, 18, 38, 0.9)';
         navbar.style.boxShadow = 'none';
     }
     
     lastScroll = currentScroll;
 });
+
+// Theme toggle: light / dark, saved in localStorage, first visit follows
+// the OS setting. The tiny inline script in <head> already applied the
+// stored/OS theme before the CSS loaded (no flash); this just wires the
+// button up. Language comes from <html lang>, not from a variable defined
+// later in this file.
+const themeToggle = document.getElementById('theme-toggle');
+const THEME_KEY = 'nestordevspace-theme';
+
+function themeLabel(theme) {
+    const es = document.documentElement.lang === 'es';
+    if (es) return theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
+    return theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ }
+    if (themeToggle) {
+        themeToggle.textContent = theme === 'light' ? '☀' : '☾';
+        themeToggle.setAttribute('aria-label', themeLabel(theme));
+    }
+    initParticles(); // recolour particles for the new theme
+}
+
+if (themeToggle) {
+    applyTheme(document.documentElement.dataset.theme || 'dark');
+    themeToggle.addEventListener('click', () => {
+        applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    });
+}
 
 const observerOptions = {
     threshold: 0.1,
@@ -155,6 +246,29 @@ document.querySelectorAll('.about-content, .project-card, .skills-container, .co
     el.classList.add('fade-in');
     observer.observe(el);
 });
+
+// Journey timeline: the rail line fills as you scroll through it, and each
+// node's dot fills in when its item reveals (see .timeline-item.visible).
+const timeline = document.querySelector('.timeline');
+const timelineProgress = document.querySelector('.timeline-progress');
+
+function updateJourneyProgress() {
+    if (!timeline || !timelineProgress) return;
+    const rect = timeline.getBoundingClientRect();
+    const span = rect.height - 16; // rail runs 8px in from top and bottom
+    const passed = Math.min(Math.max((window.innerHeight * 0.75 - rect.top) / span, 0), 1);
+    timelineProgress.style.height = `${passed * span}px`;
+}
+
+let journeyTicking = false;
+window.addEventListener('scroll', () => {
+    if (!journeyTicking) {
+        journeyTicking = true;
+        requestAnimationFrame(() => { updateJourneyProgress(); journeyTicking = false; });
+    }
+}, { passive: true });
+window.addEventListener('resize', updateJourneyProgress);
+updateJourneyProgress();
 
 function animateSkills() {
     const skillBars = document.querySelectorAll('.skill-progress');

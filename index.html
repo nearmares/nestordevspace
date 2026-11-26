@@ -14,6 +14,15 @@
     <meta name="twitter:description" content="Desarrollador Full-Stack especializado en Python, automatización y scraping.">
     <title>Néstor Marcano | Desarrollador Full-Stack — Python, Automatización y Scraping</title>
     <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+    <script>
+        // Apply the saved theme (or the OS preference on first visit) before
+        // the CSS loads, so the page never flashes the wrong theme.
+        try {
+            var t = localStorage.getItem('nestordevspace-theme');
+            if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
@@ -31,6 +40,7 @@
             <li><a href="#contacto">Contacto</a></li>
         </ul>
         <a href="index-en.html" class="lang-toggle">E N</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo claro">☾</button>
         <button class="nav-toggle" aria-label="Menú">
             <span></span>
             <span></span>
@@ -287,37 +297,51 @@
         <div class="container">
             <h2 class="section-title">Experiencia</h2>
             <div class="timeline">
+                <div class="timeline-progress" aria-hidden="true"></div>
                 <div class="timeline-item">
                     <div>
-                        <h3 class="timeline-role">Desarrollador de Software — Freelance</h3>
-                        <p class="timeline-company">Caracas, Venezuela</p>
-                        <p class="timeline-desc">Ingeniería de software y automatización: motor de análisis de opinión con PLN y scraping, tracking de flotas OSINT y sistema de gestión de proyectos.</p>
+                        <h3 class="timeline-role">Ingeniería Civil — Universidad Católica Andrés Bello (UCAB)</h3>
+                        <p class="timeline-company">Universidad Católica Andrés Bello (UCAB)</p>
+                        <p class="timeline-location">Puerto Ordaz, Venezuela</p>
+                        <p class="timeline-desc">Licenciatura en Ingeniería Civil.</p>
                     </div>
-                    <span class="timeline-date">2025–2026</span>
+                    <span class="timeline-date">2008–2014</span>
                 </div>
                 <div class="timeline-item">
                     <div>
-                        <h3 class="timeline-role">Analista de Adquisición de Contratistas y Proyectos</h3>
-                        <p class="timeline-company">CMIP LLC — Remoto</p>
-                        <p class="timeline-desc">Análisis técnico de proyectos de ingeniería civil y licitaciones del gobierno de Estados Unidos.</p>
+                        <h3 class="timeline-role">Gerente de Proyecto</h3>
+                        <p class="timeline-company">Monte León</p>
+                        <p class="timeline-location">Santiago, Chile</p>
+                        <p class="timeline-desc">Coordinación y supervisión de proyectos de infraestructura de telecomunicaciones.</p>
                     </div>
-                    <span class="timeline-date">2024–2025</span>
+                    <span class="timeline-date">2016–2020</span>
                 </div>
                 <div class="timeline-item">
                     <div>
                         <h3 class="timeline-role">Control de Calidad de Producción (QA/QC)</h3>
-                        <p class="timeline-company">BAUMAX — Santiago, Chile</p>
+                        <p class="timeline-company">BAUMAX</p>
+                        <p class="timeline-location">Santiago, Chile</p>
                         <p class="timeline-desc">Verificación de estándares de calidad en la producción de paneles modulares de hormigón.</p>
                     </div>
                     <span class="timeline-date">2020–2022</span>
                 </div>
                 <div class="timeline-item">
                     <div>
-                        <h3 class="timeline-role">Gerente de Proyecto</h3>
-                        <p class="timeline-company">Monte León — Santiago, Chile</p>
-                        <p class="timeline-desc">Coordinación y supervisión de proyectos de infraestructura de telecomunicaciones.</p>
+                        <h3 class="timeline-role">Analista de Adquisición de Contratistas y Proyectos</h3>
+                        <p class="timeline-company">CMIP LLC — Remoto</p>
+                        <p class="timeline-location">California, EE. UU. (Remoto)</p>
+                        <p class="timeline-desc">Análisis técnico de proyectos de ingeniería civil y licitaciones del gobierno de Estados Unidos.</p>
                     </div>
-                    <span class="timeline-date">2016–2020</span>
+                    <span class="timeline-date">2024–2025</span>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <h3 class="timeline-role">Desarrollador de Software — Freelance</h3>
+                        <p class="timeline-company">Freelance</p>
+                        <p class="timeline-location">Porlamar / Maturín, Venezuela</p>
+                        <p class="timeline-desc">Ingeniería de software y automatización: motor de análisis de opinión con PLN y scraping, tracking de flotas OSINT y sistema de gestión de proyectos.</p>
+                    </div>
+                    <span class="timeline-date">2025–2026</span>
                 </div>
             </div>
         </div>
