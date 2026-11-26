@@ -30,7 +30,7 @@ Freelance Software Engineer (2025–2026) · CMIP LLC, Contractor Acquisition & 
 ## Notes
 
 - Skills on the site use proficiency labels (Strong / Intermediate / Project experience), not percentage bars.
-- The CV download button on the site is a placeholder (coming soon) until a CV file (EN/ES, DOCX/PDF) is chosen and added to `assets/CV/`.
+- The site uses a gated Request CV mailto link (no public CV file is hosted); the full CV is shared by email on request, for privacy.
 
 ## Run locally
 
