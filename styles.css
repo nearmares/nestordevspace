@@ -12,6 +12,9 @@
     --transition: all 0.3s ease;
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
+    --navbar-bg: rgba(8, 18, 38, 0.9);
+    --navbar-bg-scrolled: rgba(8, 18, 38, 0.98);
+    --navbar-shadow-scrolled: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* --- Light theme: the CV's elegant light look (deep navy + bronze on warm ivory).
@@ -27,6 +30,9 @@
     --color-text-muted: rgba(27, 42, 74, 0.65);
     --shadow: 0 4px 20px rgba(27, 42, 74, 0.12);
     --shadow-lg: 0 8px 40px rgba(27, 42, 74, 0.18);
+    --navbar-bg: rgba(248, 243, 232, 0.92);
+    --navbar-bg-scrolled: rgba(248, 243, 232, 0.98);
+    --navbar-shadow-scrolled: 0 2px 20px rgba(27, 42, 74, 0.12);
 }
 
 *, *::before, *::after {
@@ -74,10 +80,17 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    background: rgba(8, 18, 38, 0.9);
+    background: var(--navbar-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(217, 165, 119, 0.1);
     transition: var(--transition);
+}
+
+/* Scrolled state is a class now, not an inline style, so the background
+   always comes from the theme variables and switches instantly on toggle. */
+.navbar.scrolled {
+    background: var(--navbar-bg-scrolled);
+    box-shadow: var(--navbar-shadow-scrolled);
 }
 
 .nav-logo {
@@ -421,7 +434,9 @@ body {
     border: 1px solid rgba(217, 165, 119, 0.15);
     border-radius: 16px;
     padding: 2rem;
-    transition: var(--transition);
+    /* 0.8s both ways: the transition must live on the base rule, not on
+       :hover, or the shadow snaps back instantly on mouse-out. */
+    transition: box-shadow 0.8s ease, transform 0.8s ease, border-color 0.8s ease;
     position: relative;
     overflow: hidden;
 }
@@ -446,6 +461,12 @@ body {
 
 .project-card:hover::before {
     transform: scaleX(1);
+}
+
+/* Keep the 0.8s shadow/transform fade on revealed cards too: .fade-in's own
+   transition (opacity/transform only) would otherwise override it. */
+.project-card.fade-in {
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.8s ease, border-color 0.8s ease;
 }
 
 .project-header {
@@ -999,7 +1020,6 @@ body {
 
 /* --- Light theme: surfaces that used hardcoded dark colours --- */
 [data-theme="light"] .navbar {
-    background: rgba(248, 243, 232, 0.92);
     border-bottom: 1px solid rgba(160, 125, 60, 0.2);
 }
 

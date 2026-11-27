@@ -177,22 +177,18 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 });
 
 const navbar = document.querySelector('.navbar');
-let lastScroll = 0;
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    const light = document.documentElement.dataset.theme === 'light';
-    
-    if (currentScroll > 50) {
-        navbar.style.background = light ? 'rgba(248, 243, 232, 0.98)' : 'rgba(8, 18, 38, 0.98)';
-        navbar.style.boxShadow = light ? '0 2px 20px rgba(27, 42, 74, 0.12)' : '0 2px 20px rgba(0, 0, 0, 0.3)';
-    } else {
-        navbar.style.background = light ? 'rgba(248, 243, 232, 0.9)' : 'rgba(8, 18, 38, 0.9)';
-        navbar.style.boxShadow = 'none';
-    }
-    
-    lastScroll = currentScroll;
-});
+// Navbar scrolled state is a class, not an inline style: inline styles beat
+// the [data-theme="light"] CSS rules, which is why the navbar kept its old
+// theme until the next scroll after a toggle. With a class, the background
+// comes from the theme variables and switches instantly.
+function updateNavbarOnScroll() {
+    if (!navbar) return;
+    navbar.classList.toggle('scrolled', window.pageYOffset > 50);
+}
+
+window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+updateNavbarOnScroll();
 
 // Theme toggle: light / dark, saved in localStorage, first visit follows
 // the OS setting. The tiny inline script in <head> already applied the
@@ -210,6 +206,7 @@ function themeLabel(theme) {
 
 function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    updateNavbarOnScroll(); // navbar must switch theme immediately, no scroll needed
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ }
     if (themeToggle) {
         themeToggle.textContent = theme === 'light' ? '☀' : '☾';
