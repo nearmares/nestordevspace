@@ -263,12 +263,12 @@ body {
 
 .hero-name::before {
     color: rgba(255, 0, 80, 0.4);
-    transform: translateX(-1px);
+    transform: translateX(-4px);
 }
 
 .hero-name::after {
     color: rgba(0, 229, 255, 0.4);
-    transform: translateX(1px);
+    transform: translateX(4px);
 }
 
 /* On the ivory light theme the cyan fringe needs a touch more depth

@@ -16,7 +16,7 @@ if (finePointer && !reduceMotion) {
 // Particle colours follow the current theme (data-theme on <html>).
 function particlePalette() {
     return document.documentElement.dataset.theme === 'light'
-        ? { a: '#A07D3C', b: '#1B2A4A', line: '160, 125, 60', maxOpacity: 0.35 }
+        ? { a: '#A07D3C', b: '#1B2A4A', line: '160, 125, 100', maxOpacity: 0.35 }
         : { a: '#D9A577', b: '#D9CDB8', line: '217, 165, 119', maxOpacity: 0.6 };
 }
 
