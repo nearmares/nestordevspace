@@ -58,8 +58,10 @@ body {
    The <a-waves> element fills the hero, sits behind the hero text, and
    draws a grid of thin SVG lines that ripple with Perlin noise and bend
    away from the mouse. Line colour comes from CSS, so a theme toggle
-   recolours the waves with no JS work. Desktop fine-pointer only, and
-   hidden entirely for touch / reduced motion (see the media query). */
+   recolours the waves with no JS work. Desktop: mouse-interactive.
+   Touch/phones: the same Perlin ripple runs on its own (no mouse needed),
+   at a lower line density (see setLines in script.js). Hidden only for
+   reduced motion (see the media query). */
 a-waves {
     position: absolute;
     inset: 0;
@@ -82,7 +84,7 @@ a-waves .a__line {
     stroke: rgba(160, 125, 60, 0.35);
 }
 
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     a-waves {
         display: none;
     }

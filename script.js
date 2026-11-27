@@ -5,9 +5,10 @@
 // ripple on their own and bend away from the mouse like strings, springing
 // back with tension + friction. Line colour is CSS (a-waves .a__line), so a
 // theme toggle recolours the waves with no JS work.
-// Gates, same as the old particles: desktop fine-pointer only, never with
-// reduced motion. On touch / reduced motion the <a-waves> element is hidden
-// by CSS and this code never starts.
+// Gates: never with reduced motion (CSS hides the element too, so no
+// animation loop ever starts then). Desktop (fine pointer): mouse bends
+// the lines. Touch/phones (coarse pointer): the Perlin ripple runs on its
+// own and a finger drag bends the lines; mouse listeners are not attached.
 // ---------------------------------------------------------------------------
 
 // Seeded 2D Perlin noise. The pen's Noise class lives in a separate CodePen
@@ -79,11 +80,12 @@ class AWaves extends HTMLElement {
      * Init
      */
     connectedCallback() {
-        // Gate: desktop fine-pointer only, never with reduced motion.
-        // (CSS hides the element in those cases too; this just makes sure
-        // no animation loop ever starts.)
-        if (!window.matchMedia('(pointer: fine)').matches ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Gate: reduced motion only — the animation never starts then.
+        // (CSS hides the element in that case too.) Fine pointers get the
+        // mouse-drag effect; coarse pointers (phones/tablets) get the same
+        // Perlin ripple running on its own, plus finger-drag bending.
+        this.finePointer = window.matchMedia('(pointer: fine)').matches
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             return;
         }
 
@@ -134,8 +136,15 @@ class AWaves extends HTMLElement {
      */
     bindEvents() {
         window.addEventListener('resize', this.onResize.bind(this))
-        window.addEventListener('mousemove', this.onMouseMove.bind(this))
-        this.addEventListener('touchmove', this.onTouchMove.bind(this))
+        // Mouse drag only exists where a mouse exists; on touch devices
+        // there is no mousemove to listen for, so skip it entirely.
+        if (this.finePointer) {
+            window.addEventListener('mousemove', this.onMouseMove.bind(this))
+        }
+        // Finger drag bends the lines. Bound on window (not on <a-waves>,
+        // which has pointer-events: none and would never receive the touch)
+        // and passive, so it never blocks page scrolling.
+        window.addEventListener('touchmove', this.onTouchMove.bind(this), { passive: true })
     }
 
     /**
@@ -157,7 +166,9 @@ class AWaves extends HTMLElement {
      * Touch handler
      */
     onTouchMove(e) {
-        e.preventDefault()
+        // No preventDefault: the listener is passive and the hero must keep
+        // scrolling normally on phones — the finger just bends the lines
+        // as it moves.
         const touch = e.touches[0]
         this.updateMousePosition(touch.clientX, touch.clientY)
     }
@@ -198,8 +209,13 @@ class AWaves extends HTMLElement {
         })
         this.paths = []
 
-        const xGap = 10
-        const yGap = 32
+        // Narrow hero (phones, width < 768px): wider spacing, far fewer
+        // paths/points per frame, so the animation stays cheap on battery.
+        // Desktop widths keep the original 10/32 grid exactly. onResize
+        // re-runs setLines, so crossing 768px rebuilds the grid.
+        const narrow = width < 768
+        const xGap = narrow ? 14 : 10
+        const yGap = narrow ? 36 : 32
         const oWidth = width + 200
         const oHeight = height + 30
         const totalLines = Math.ceil(oWidth / xGap)
