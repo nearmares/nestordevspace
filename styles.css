@@ -713,7 +713,6 @@ body {
 .footer {
     padding: 2rem 0;
     background: var(--color-primary);
-    border-top: 1px solid rgba(217, 165, 119, 0.1);
 }
 
 .footer-content {
@@ -882,15 +881,6 @@ body {
     transform: translateY(0);
 }
 
-/* --- Section rhythm: subtle dividers between sections --- */
-.about,
-.projects,
-.skills,
-.experience,
-.contact {
-    border-top: 1px solid rgba(217, 165, 119, 0.08);
-}
-
 /* --- Skill labels (replacing % bars) --- */
 .skill-item {
     flex-direction: row;
@@ -996,7 +986,6 @@ body {
 .cv-download {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(217, 165, 119, 0.15);
 }
 
 .cv-download h3 {
@@ -1059,7 +1048,6 @@ body {
 
 [data-theme="light"] .footer {
     background: #1B2A4A;
-    border-top: 1px solid rgba(160, 125, 60, 0.3);
 }
 
 [data-theme="light"] .footer-text {
