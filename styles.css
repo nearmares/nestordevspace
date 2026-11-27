@@ -54,14 +54,38 @@ body {
     transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-#particles-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
+/* Wavy-lines hero background (preview only): replaces the particle canvas.
+   The <a-waves> element fills the hero, sits behind the hero text, and
+   draws a grid of thin SVG lines that ripple with Perlin noise and bend
+   away from the mouse. Line colour comes from CSS, so a theme toggle
+   recolours the waves with no JS work. Desktop fine-pointer only, and
+   hidden entirely for touch / reduced motion (see the media query). */
+a-waves {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 0;
+}
+
+a-waves .js-svg {
+    display: block;
+}
+
+a-waves .a__line {
+    fill: none;
+    stroke: rgba(217, 165, 119, 0.28);
+    stroke-width: 1;
+}
+
+[data-theme="light"] a-waves .a__line {
+    stroke: rgba(160, 125, 60, 0.35);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    a-waves {
+        display: none;
+    }
 }
 
 .container {
@@ -222,11 +246,15 @@ body {
     text-align: center;
     padding: 8rem 2rem 4rem;
     position: relative;
+    overflow: hidden;
 }
 
 .hero-content {
     max-width: 800px;
     animation: fadeInUp 1s ease;
+    /* Non-positioned content would paint *below* the z-index: 0 waves. */
+    position: relative;
+    z-index: 1;
 }
 
 .hero-greeting {
