@@ -244,6 +244,37 @@ body {
     color: var(--color-white);
     margin-bottom: 0.5rem;
     line-height: 1.1;
+    /* Chromatic aberration: the ::before/::after copies sit behind the text */
+    position: relative;
+    isolation: isolate;
+}
+
+/* Subtle, always-on lateral chromatic aberration on the hero name:
+   a red fringe 1px to the left, a cyan fringe 1px to the right, both
+   faint so the name stays crisp. Static -- no animation. */
+.hero-name::before,
+.hero-name::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-name::before {
+    color: rgba(255, 0, 80, 0.4);
+    transform: translateX(-1px);
+}
+
+.hero-name::after {
+    color: rgba(0, 229, 255, 0.4);
+    transform: translateX(1px);
+}
+
+/* On the ivory light theme the cyan fringe needs a touch more depth
+   to stay visible against the light background. */
+[data-theme="light"] .hero-name::after {
+    color: rgba(0, 170, 205, 0.45);
 }
 
 .hero-title {
