@@ -48,16 +48,16 @@ class Particle {
             const dx = mouse.x - this.x;
             const dy = mouse.y - this.y;
             const d = Math.hypot(dx, dy);
-            if (d > 0 && d < 160) {
-                const pull = 0.012 * (1 - d / 160);
+            if (d > 0 && d < 230) {
+                const pull = 0.028 * (1 - d / 230);
                 this.speedX += (dx / d) * pull;
                 this.speedY += (dy / d) * pull;
             }
         }
         const speed = Math.hypot(this.speedX, this.speedY);
-        if (speed > 0.45) {
-            this.speedX *= 0.45 / speed;
-            this.speedY *= 0.45 / speed;
+        if (speed > 0.7) {
+            this.speedX *= 0.7 / speed;
+            this.speedY *= 0.7 / speed;
         }
 
         this.x += this.speedX;
@@ -116,9 +116,9 @@ function connectMouse() {
         const dx = p.x - mouse.x;
         const dy = p.y - mouse.y;
         const d = Math.hypot(dx, dy);
-        if (d < 140) {
+        if (d < 180) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(${line}, ${0.06 * (1 - d / 140)})`;
+            ctx.strokeStyle = `rgba(${line}, ${0.11 * (1 - d / 180)})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
